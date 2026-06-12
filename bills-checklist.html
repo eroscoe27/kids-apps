@@ -1,0 +1,1215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Bills Game Day Checklist</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --royal: #00338D;
+    --red: #C60C30;
+    --white: #FFFFFF;
+    --cream: #F5F0E8;
+    --dark: #0A1628;
+    --gold: #FFD700;
+    --gray: #A8BDD8;
+    --light: #E8EDF5;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Barlow', sans-serif;
+    background: var(--dark);
+    color: var(--white);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+  /* HEADER */
+  .header {
+    background: linear-gradient(135deg, var(--royal) 0%, #001f5c 100%);
+    padding: 20px 16px 16px;
+    text-align: center;
+    border-bottom: 4px solid var(--red);
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -30px; right: -30px;
+    width: 120px; height: 120px;
+    background: var(--red);
+    opacity: 0.12;
+    border-radius: 50%;
+  }
+  .header::after {
+    content: '';
+    position: absolute;
+    bottom: -20px; left: -20px;
+    width: 80px; height: 80px;
+    background: var(--red);
+    opacity: 0.1;
+    border-radius: 50%;
+  }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 54px; height: 54px;
+    background: var(--red);
+    border-radius: 50%;
+    font-family: 'Anton', sans-serif;
+    font-size: 26px;
+    color: var(--white);
+    border: 3px solid var(--white);
+    margin-bottom: 10px;
+    box-shadow: 0 4px 16px rgba(198,12,48,0.5);
+    position: relative; z-index: 1;
+  }
+  .header h1 {
+    font-family: 'Anton', sans-serif;
+    font-size: 28px;
+    letter-spacing: 2px;
+    color: var(--white);
+    text-transform: uppercase;
+    position: relative; z-index: 1;
+  }
+  .header h1 span { color: var(--red); }
+  .header p {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px;
+    color: var(--gray);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-top: 4px;
+    position: relative; z-index: 1;
+  }
+  /* SCOREBOARD */
+  .scoreboard {
+    background: linear-gradient(135deg, #0D1B36 0%, #162040 100%);
+    margin: 16px;
+    border-radius: 14px;
+    padding: 16px;
+    border: 2px solid rgba(0,51,141,0.4);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+  }
+  .scoreboard-title {
+    font-family: 'Anton', sans-serif;
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: var(--gray);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .score-display {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+  .score-num {
+    font-family: 'Anton', sans-serif;
+    font-size: 48px;
+    color: var(--white);
+    line-height: 1;
+  }
+  .score-num span { color: var(--red); }
+  .score-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px;
+    color: var(--gray);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .progress-bar {
+    height: 10px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 5px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--royal), var(--red));
+    border-radius: 5px;
+    transition: width 0.5s ease;
+    position: relative;
+  }
+  .progress-fill::after {
+    content: '🏈';
+    position: absolute;
+    right: -8px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 14px;
+  }
+  /* NAV TABS */
+  .nav-tabs {
+    display: flex;
+    margin: 0 16px 16px;
+    background: #0f1a2e;
+    border-radius: 10px;
+    padding: 4px;
+    gap: 4px;
+  }
+  .nav-tab {
+    flex: 1;
+    padding: 10px 4px;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--gray);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .nav-tab.active {
+    background: var(--royal);
+    color: var(--white);
+    box-shadow: 0 2px 8px rgba(0,51,141,0.5);
+  }
+  /* SECTIONS */
+  .section { display: none; padding: 0 16px; }
+  .section.active { display: block; }
+  /* CHECKLIST */
+  .checklist-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: #152035;
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-bottom: 10px;
+    border: 1.5px solid rgba(255,255,255,0.07);
+    cursor: pointer;
+    transition: all 0.25s;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+  }
+  .checklist-item:active { transform: scale(0.97); }
+  .checklist-item.done {
+    background: rgba(0,51,141,0.2);
+    border-color: var(--royal);
+    opacity: 0.7;
+  }
+  .checklist-item.math-item {
+    border-color: rgba(198,12,48,0.3);
+    background: rgba(198,12,48,0.07);
+  }
+  .check-box {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    border: 2.5px solid rgba(255,255,255,0.2);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    font-size: 14px;
+    transition: all 0.25s;
+  }
+  .done .check-box {
+    background: var(--royal);
+    border-color: var(--royal);
+  }
+  .item-text {
+    font-family: 'Barlow', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    flex: 1;
+  }
+  .done .item-text { text-decoration: line-through; color: var(--gray); }
+  .item-badge {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px;
+    letter-spacing: 1px;
+    color: var(--gray);
+    text-transform: uppercase;
+  }
+  .math-arrow {
+    color: var(--red);
+    font-size: 18px;
+  }
+  /* SECTION LABELS */
+  .section-label {
+    font-family: 'Anton', sans-serif;
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: var(--red);
+    text-transform: uppercase;
+    margin: 20px 0 10px;
+  }
+  /* REWARD SECTION */
+  .reward-box {
+    background: linear-gradient(135deg, #0D1B36 0%, #162040 100%);
+    border-radius: 14px;
+    padding: 20px;
+    margin: 20px 0;
+    border: 2px solid rgba(255,255,255,0.08);
+    text-align: center;
+  }
+  .reward-box.unlocked { border-color: var(--gold); }
+  .reward-title {
+    font-family: 'Anton', sans-serif;
+    font-size: 20px;
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+    color: var(--white);
+  }
+  .reward-sub {
+    font-size: 13px;
+    color: var(--gray);
+    margin-bottom: 16px;
+  }
+  .lock-icon { font-size: 40px; margin: 10px 0; }
+  .bedtime-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .bedtime-btn {
+    padding: 14px 8px;
+    border: 2px solid var(--gold);
+    border-radius: 10px;
+    background: transparent;
+    color: var(--gold);
+    font-family: 'Anton', sans-serif;
+    font-size: 18px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .bedtime-btn:active, .bedtime-btn.selected {
+    background: var(--gold);
+    color: var(--dark);
+  }
+  .bedtime-picked {
+    font-family: 'Anton', sans-serif;
+    font-size: 24px;
+    color: var(--gold);
+    margin-top: 12px;
+  }
+  /* EXTRA CREDIT */
+  .extra-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: #111c30;
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-bottom: 10px;
+    border: 1.5px solid rgba(255,215,0,0.15);
+    cursor: pointer;
+    transition: all 0.25s;
+    user-select: none;
+  }
+  .extra-item.done { background: rgba(255,215,0,0.08); border-color: var(--gold); }
+  .extra-item .check-box { border-color: rgba(255,215,0,0.3); }
+  .extra-item.done .check-box { background: var(--gold); border-color: var(--gold); }
+  /* MATH SECTION */
+  .math-header {
+    background: linear-gradient(135deg, var(--royal) 0%, #001f5c 100%);
+    border-radius: 14px;
+    padding: 18px;
+    margin-bottom: 16px;
+    border-left: 4px solid var(--red);
+  }
+  .math-day-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 12px;
+    letter-spacing: 3px;
+    color: var(--gray);
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .math-day-title {
+    font-family: 'Anton', sans-serif;
+    font-size: 22px;
+    color: var(--white);
+    letter-spacing: 1px;
+  }
+  .coach-tip {
+    background: #2a0a12;
+    border-left: 3px solid var(--red);
+    border-radius: 0 10px 10px 0;
+    padding: 12px 14px;
+    margin-bottom: 16px;
+    font-size: 14px;
+    color: #E8F0FF;
+    line-height: 1.5;
+  }
+  .coach-tip strong {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--red);
+    display: block;
+    margin-bottom: 4px;
+  }
+  .math-problem {
+    background: #152035;
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-bottom: 10px;
+    border: 1.5px solid rgba(255,255,255,0.07);
+  }
+  .math-problem.correct { border-color: #22c55e; background: #0d2818; }
+  .math-problem.wrong { border-color: var(--red); background: #2a0a10; }
+  .problem-q {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--white);
+    margin-bottom: 10px;
+    line-height: 1.4;
+  }
+  .problem-num {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--gray);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .answer-row {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+  .answer-input {
+    flex: 1;
+    background: #1a2a4a;
+    border: 1.5px solid rgba(255,255,255,0.15);
+    border-radius: 8px;
+    padding: 10px 14px;
+    color: var(--white);
+    font-family: 'Barlow', sans-serif;
+    font-size: 16px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .answer-input:focus { border-color: var(--royal); }
+  .answer-input.correct { border-color: #22c55e; background: #0f2e1a; color: #4ade80; }
+  .answer-input.wrong { border-color: var(--red); background: #2e0f15; color: #fca5a5; }
+  .check-btn {
+    padding: 10px 16px;
+    background: var(--royal);
+    border: none;
+    border-radius: 8px;
+    color: var(--white);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .check-btn:active { background: var(--red); }
+  .feedback {
+    font-size: 13px;
+    margin-top: 8px;
+    padding: 6px 10px;
+    border-radius: 6px;
+    display: none;
+  }
+  .feedback.show { display: block; }
+  .feedback.correct { background: #0d2818; color: #4ade80; }
+  .feedback.wrong { background: #2a0a10; color: #fca5a5; }
+  .submit-all-btn {
+    width: 100%;
+    padding: 18px;
+    background: linear-gradient(135deg, var(--royal), #001f5c);
+    border: 2px solid var(--royal);
+    border-radius: 14px;
+    color: var(--white);
+    font-family: 'Anton', sans-serif;
+    font-size: 20px;
+    letter-spacing: 2px;
+    cursor: pointer;
+    margin-top: 16px;
+    transition: all 0.2s;
+  }
+  .submit-all-btn:active { background: var(--red); border-color: var(--red); }
+  .back-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #1a2a4a;
+    border: none;
+    border-radius: 10px;
+    color: var(--gray);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    cursor: pointer;
+    padding: 10px 14px;
+    margin-bottom: 16px;
+    text-transform: uppercase;
+  }
+  /* CONFETTI */
+  .confetti-canvas {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 999;
+  }
+  .td-overlay {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0,0,0,0.85);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 998;
+    display: none;
+  }
+  .td-overlay.show { display: flex; }
+  .td-text {
+    font-family: 'Anton', sans-serif;
+    font-size: 56px;
+    color: var(--white);
+    letter-spacing: 4px;
+    text-align: center;
+    animation: popIn 0.5s ease;
+  }
+  .td-sub {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 20px;
+    color: var(--gold);
+    letter-spacing: 2px;
+    margin-top: 10px;
+    text-transform: uppercase;
+  }
+  .next-day-btn {
+    margin-top: 30px;
+    padding: 16px 40px;
+    background: var(--red);
+    border: none;
+    border-radius: 12px;
+    color: var(--white);
+    font-family: 'Anton', sans-serif;
+    font-size: 20px;
+    letter-spacing: 2px;
+    cursor: pointer;
+  }
+  @keyframes popIn {
+    0% { transform: scale(0.5); opacity: 0; }
+    70% { transform: scale(1.15); }
+    100% { transform: scale(1); opacity: 1; }
+  }
+  .bottom-space { height: 40px; }
+  /* PROFILE SCREEN */
+  .profile-screen {
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(160deg, #0A1628 0%, #001f5c 50%, #0A1628 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: 30px 20px;
+  }
+  .profile-screen.hidden { display: none; }
+  .profile-title {
+    font-family: "Anton", sans-serif;
+    font-size: 32px;
+    letter-spacing: 3px;
+    color: var(--white);
+    text-align: center;
+    margin-bottom: 8px;
+  }
+  .profile-sub {
+    font-size: 14px;
+    color: var(--gray);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 40px;
+    text-align: center;
+  }
+  .profile-btn {
+    width: 100%;
+    max-width: 320px;
+    padding: 22px;
+    border-radius: 16px;
+    border: 2px solid var(--royal);
+    background: rgba(0,51,141,0.2);
+    color: var(--white);
+    font-family: "Anton", sans-serif;
+    font-size: 24px;
+    letter-spacing: 2px;
+    cursor: pointer;
+    margin-bottom: 16px;
+    transition: all 0.2s;
+  }
+  .profile-btn:active { background: var(--royal); transform: scale(0.97); }
+  .loading-screen {
+    position: fixed;
+    inset: 0;
+    background: var(--dark);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 999;
+    font-family: "Anton", sans-serif;
+    font-size: 20px;
+    letter-spacing: 3px;
+    color: var(--gray);
+  }
+  .loading-screen.hidden { display: none; }
+  .switch-profile {
+    position: fixed;
+    top: 12px;
+    right: 12px;
+    z-index: 100;
+    background: rgba(255,255,255,0.1);
+    border: none;
+    border-radius: 8px;
+    color: var(--gray);
+    font-family: "Barlow Condensed", sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    padding: 6px 10px;
+    cursor: pointer;
+    text-transform: uppercase;
+  }
+</style>
+</head>
+<body>
+
+<!-- LOADING SCREEN -->
+<div class="loading-screen" id="loadingScreen">LOADING...</div>
+
+<!-- PROFILE SCREEN -->
+<div class="profile-screen hidden" id="profileScreen">
+  <div class="badge">B</div>
+  <div class="profile-title">WHO'S PLAYING?</div>
+  <div class="profile-sub">Pick your profile</div>
+  <button class="profile-btn" onclick="selectProfile('player1')">👦 Player 1</button>
+  <button class="profile-btn" onclick="selectProfile('player2')">👦 Player 2</button>
+</div>
+
+<button class="switch-profile hidden" id="switchBtn" onclick="switchProfile()">⇄ Switch Player</button>
+
+
+<!-- TOUCHDOWN OVERLAY -->
+<div class="td-overlay" id="tdOverlay">
+  <div class="td-text">TOUCHDOWN!</div>
+  <div class="td-sub">🏈 Bills Mafia approved! 🏈</div>
+  <button class="next-day-btn" onclick="closeTDOverlay()">NEXT DAY'S WORKOUT ▶</button>
+</div>
+<canvas class="confetti-canvas" id="confettiCanvas"></canvas>
+
+<div class="header">
+  <div class="badge">B</div>
+  <h1>BILLS <span>GAME DAY</span></h1>
+  <p>Daily Playbook · Your Drive Starts Now</p>
+</div>
+
+<div class="scoreboard">
+  <div class="scoreboard-title">📊 Scoreboard</div>
+  <div class="score-display">
+    <div class="score-num" id="scoreNum">0</div>
+    <div>
+      <div class="score-label">Touchdowns</div>
+      <div class="score-label">Completed</div>
+    </div>
+    <div style="margin-left:auto;text-align:right;">
+      <div class="score-num"><span id="scoreOf">0</span><span style="font-size:24px;color:var(--gray)">/7</span></div>
+      <div class="score-label">Plays Done</div>
+    </div>
+  </div>
+  <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+</div>
+
+<div class="nav-tabs">
+  <button class="nav-tab active" onclick="switchTab('checklist')">📋 Playbook</button>
+  <button class="nav-tab" onclick="switchTab('math')" id="mathTabBtn">🏈 Math</button>
+  <button class="nav-tab" onclick="switchTab('extra')">⭐ Bonus</button>
+</div>
+
+<!-- CHECKLIST TAB -->
+<div class="section active" id="tab-checklist">
+  <div class="section-label">Morning Drive</div>
+
+  <div class="checklist-item" id="item-trash" onclick="toggleItem('trash')">
+    <div class="check-box">✓</div>
+    <div class="item-text">Morning trash</div>
+    <div class="item-badge">AM</div>
+  </div>
+  <div class="checklist-item" id="item-teeth" onclick="toggleItem('teeth')">
+    <div class="check-box">✓</div>
+    <div class="item-text">Brush your teeth</div>
+    <div class="item-badge">AM</div>
+  </div>
+  <div class="checklist-item" id="item-shower" onclick="toggleItem('shower')">
+    <div class="check-box">✓</div>
+    <div class="item-text">Shower without reminders</div>
+    <div class="item-badge">AM</div>
+  </div>
+  <div class="checklist-item" id="item-room" onclick="toggleItem('room')">
+    <div class="check-box">✓</div>
+    <div class="item-text">Pick up your room</div>
+    <div class="item-badge">DAILY</div>
+  </div>
+
+  <div class="section-label">Training Camp</div>
+
+  <div class="checklist-item" id="item-read" onclick="toggleItem('read')">
+    <div class="check-box">✓</div>
+    <div class="item-text">Read 15–20 minutes</div>
+    <div class="item-badge">DRILL</div>
+  </div>
+  <div class="checklist-item math-item" id="item-math" onclick="openMath()">
+    <div class="check-box" id="mathCheck">✓</div>
+    <div class="item-text">Math — 10 minutes</div>
+    <div class="math-arrow">→</div>
+  </div>
+
+  <div class="section-label">Team Play</div>
+
+  <div class="checklist-item" id="item-help" onclick="toggleItem('help')">
+    <div class="check-box">✓</div>
+    <div class="item-text">If asked, help without complaint</div>
+    <div class="item-badge">DAILY</div>
+  </div>
+
+  <!-- REWARD -->
+  <div class="reward-box" id="rewardBox">
+    <div class="reward-title">🏆 Score Your Touchdown</div>
+    <div class="reward-sub">Pick your bedtime — finish all plays first!</div>
+    <div class="lock-icon" id="lockIcon">🔒</div>
+    <div id="bedtimeButtons" style="display:none;">
+      <div class="bedtime-grid">
+        <button class="bedtime-btn" onclick="pickBedtime('8:00')">8:00</button>
+        <button class="bedtime-btn" onclick="pickBedtime('8:30')">8:30</button>
+        <button class="bedtime-btn" onclick="pickBedtime('9:00')">9:00</button>
+        <button class="bedtime-btn" onclick="pickBedtime('9:30')">9:30</button>
+        <button class="bedtime-btn" onclick="pickBedtime('10:00')">10:00</button>
+      </div>
+    </div>
+    <div class="bedtime-picked" id="bedtimePicked"></div>
+  </div>
+  <div class="bottom-space"></div>
+</div>
+
+<!-- MATH TAB -->
+<div class="section" id="tab-math">
+  <button class="back-btn" onclick="switchTab('checklist')">← Back to Playbook</button>
+  <div class="math-header">
+    <div class="math-day-label" id="mathDayLabel">Day 1 · Playbook</div>
+    <div class="math-day-title" id="mathDayTitle">Loading...</div>
+  </div>
+  <div class="coach-tip" id="coachTip"></div>
+  <div id="mathProblems"></div>
+  <button class="submit-all-btn" onclick="checkAllMath()">🏈 CHECK MY WORK</button>
+  <div class="bottom-space"></div>
+</div>
+
+<!-- EXTRA CREDIT TAB -->
+<div class="section" id="tab-extra">
+  <div class="section-label">⭐ Bonus Plays</div>
+  <p style="color:var(--gray);font-size:14px;margin-bottom:16px;">Optional — go above and beyond!</p>
+  <div class="extra-item" id="extra-fitness" onclick="toggleExtra('fitness')">
+    <div class="check-box">✓</div>
+    <div class="item-text">Fitness activity</div>
+  </div>
+  <div class="extra-item" id="extra-seedo" onclick="toggleExtra('seedo')">
+    <div class="check-box">✓</div>
+    <div class="item-text">See something, do something</div>
+  </div>
+  <div class="bottom-space"></div>
+</div>
+
+<script>
+const SUPABASE_URL = 'https://mvcmsyksiglqjfjkvdoq.supabase.co';
+const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im12Y21zeWtzaWdscWpmamt2ZG9xIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODEyODYxMTQsImV4cCI6MjA5Njg2MjExNH0.Z43SqG8BS_F6rSF6GMHMs9rMvE93Rtrvm7thdyz1ZDg';
+const TABLE = 'kid_progress';
+
+// ===================== SUPABASE HELPERS =====================
+async function dbGet(profile) {
+  const res = await fetch(`${SUPABASE_URL}/rest/v1/${TABLE}?profile=eq.${encodeURIComponent(profile)}&select=*`, {
+    headers: { 'apikey': SUPABASE_KEY, 'Authorization': `Bearer ${SUPABASE_KEY}` }
+  });
+  const rows = await res.json();
+  return rows.length ? rows[0] : null;
+}
+
+async function dbUpsert(data) {
+  await fetch(`${SUPABASE_URL}/rest/v1/${TABLE}`, {
+    method: 'POST',
+    headers: {
+      'apikey': SUPABASE_KEY,
+      'Authorization': `Bearer ${SUPABASE_KEY}`,
+      'Content-Type': 'application/json',
+      'Prefer': 'resolution=merge-duplicates'
+    },
+    body: JSON.stringify(data)
+  });
+}
+
+// ===================== STATE =====================
+const CHECKLIST_ITEMS = ['trash','teeth','shower','room','read','math','help'];
+const TOTAL = 7;
+let state = {};
+let currentProfile = null;
+
+function getTodayKey() {
+  const d = new Date();
+  return `${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`;
+}
+
+function freshState(profile, mathDay) {
+  return { profile, date: getTodayKey(), items: {}, math_day: mathDay || 0, math_done: false, bedtime: null, extras: {} };
+}
+
+async function selectProfile(profile) {
+  currentProfile = profile;
+  localStorage.setItem('bills_profile', profile);
+  document.getElementById('profileScreen').classList.add('hidden');
+  document.getElementById('loadingScreen').classList.remove('hidden');
+
+  let row = await dbGet(profile);
+  const today = getTodayKey();
+
+  if (!row) {
+    state = freshState(profile, 0);
+    await dbUpsert(state);
+  } else if (row.date !== today) {
+    // New day — reset checklist, keep math_day
+    state = freshState(profile, row.math_day || 0);
+    await dbUpsert(state);
+  } else {
+    state = { profile: row.profile, date: row.date, items: row.items || {}, math_day: row.math_day || 0, math_done: row.math_done || false, bedtime: row.bedtime || null, extras: row.extras || {} };
+  }
+
+  document.getElementById('loadingScreen').classList.add('hidden');
+  document.getElementById('switchBtn').classList.remove('hidden');
+  renderChecklist();
+  renderExtras();
+}
+
+async function saveState() {
+  await dbUpsert({ profile: currentProfile, date: state.date, items: state.items, math_day: state.math_day, math_done: state.math_done, bedtime: state.bedtime, extras: state.extras });
+}
+
+function switchProfile() {
+  currentProfile = null;
+  localStorage.removeItem('bills_profile');
+  document.getElementById('switchBtn').classList.add('hidden');
+  document.getElementById('profileScreen').classList.remove('hidden');
+}
+
+// ===================== CHECKLIST =====================
+function toggleItem(id) {
+  state.items[id] = !state.items[id];
+  saveState();
+  renderChecklist();
+}
+
+function renderChecklist() {
+  let done = 0;
+  CHECKLIST_ITEMS.forEach(id => {
+    const el = document.getElementById('item-' + id);
+    if (!el) return;
+    const checked = id === 'math' ? state.math_done : !!state.items[id];
+    if (checked) { el.classList.add('done'); done++; }
+    else { el.classList.remove('done'); }
+  });
+  document.getElementById('scoreNum').textContent = done;
+  document.getElementById('scoreOf').textContent = done;
+  const pct = Math.round((done / TOTAL) * 100);
+  document.getElementById('progressFill').style.width = pct + '%';
+
+  if (done === TOTAL) {
+    document.getElementById('rewardBox').classList.add('unlocked');
+    document.getElementById('lockIcon').style.display = 'none';
+    document.getElementById('bedtimeButtons').style.display = 'block';
+    if (state.bedtime) {
+      document.getElementById('bedtimePicked').textContent = '🌙 Bedtime: ' + state.bedtime;
+      document.querySelectorAll('.bedtime-btn').forEach(btn => {
+        btn.classList.toggle('selected', btn.textContent === state.bedtime);
+      });
+    }
+  } else {
+    document.getElementById('lockIcon').style.display = 'block';
+    document.getElementById('bedtimeButtons').style.display = 'none';
+  }
+}
+
+function pickBedtime(time) {
+  state.bedtime = time;
+  saveState();
+  renderChecklist();
+}
+
+function renderExtras() {
+  ['fitness','seedo'].forEach(id => {
+    const el = document.getElementById('extra-' + id);
+    if (el) { if (state.extras[id]) el.classList.add('done'); else el.classList.remove('done'); }
+  });
+}
+
+function toggleExtra(id) {
+  state.extras[id] = !state.extras[id];
+  saveState();
+  renderExtras();
+}
+
+// ===================== TABS =====================
+function switchTab(name) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('tab-' + name).classList.add('active');
+  const idx = ['checklist','math','extra'].indexOf(name);
+  document.querySelectorAll('.nav-tab')[idx].classList.add('active');
+  if (name === 'math') renderMath();
+}
+
+function openMath() { switchTab('math'); }
+
+const mathDays = [
+  {
+    title: "Multiplication & Division Facts",
+    tip: "Coach says: Your times tables are like your blocking scheme — master them and the whole drive gets easier. Know your facts cold and every future problem gets faster!",
+    problems: [
+      { q: "7 × 8 = ?", a: "56" },
+      { q: "9 × 6 = ?", a: "54" },
+      { q: "12 × 7 = ?", a: "84" },
+      { q: "144 ÷ 12 = ?", a: "12" },
+      { q: "81 ÷ 9 = ?", a: "9" },
+      { q: "The Bills scored 6 touchdowns. Each TD = 7 points (with PAT). Total points?", a: "42" },
+      { q: "A player trains 8 hours a day for 9 days. Total training hours?", a: "72" },
+      { q: "63 ÷ 7 = ?", a: "9" },
+      { q: "11 × 11 = ?", a: "121" },
+      { q: "A stadium has 12 sections with 48 seats each. Total seats?", a: "576" },
+      { q: "196 ÷ 14 = ?", a: "14" },
+      { q: "8 × 8 × 2 = ?", a: "128" },
+      { q: "Josh Allen threw 4 TDs each game for 6 games. How many total TDs?", a: "24" },
+      { q: "A team played 16 games and won 3/4 of them. How many wins?", a: "12" },
+      { q: "336 ÷ 8 = ?", a: "42" },
+      { q: "A football field is 100 yards. If you gain 8 yards per play, how many plays for 72 yards?", a: "9" }
+    ]
+  },
+  {
+    title: "Fractions: Add & Subtract",
+    tip: "Coach says: Adding fractions is like combining yardage — you need a common ground (denominator) before you can add up the gains!",
+    problems: [
+      { q: "1/2 + 1/3 = ? (simplify)", a: "5/6" },
+      { q: "3/4 + 1/8 = ?", a: "7/8" },
+      { q: "5/6 − 1/3 = ?", a: "1/2" },
+      { q: "7/8 − 3/4 = ?", a: "1/8" },
+      { q: "2/5 + 3/10 = ?", a: "7/10" },
+      { q: "A recipe needs 3/4 cup flour and 1/2 cup sugar. How much total?", a: "5/4" },
+      { q: "Josh ran 2/3 mile in the morning and 5/6 mile in the evening. Total miles?", a: "3/2" },
+      { q: "1/4 + 2/3 = ? (simplify)", a: "11/12" },
+      { q: "5/8 − 1/4 = ?", a: "3/8" },
+      { q: "A pizza: 3/8 eaten at lunch, 1/4 eaten at dinner. How much eaten total?", a: "5/8" },
+      { q: "9/10 − 2/5 = ?", a: "1/2" },
+      { q: "1/3 + 1/4 + 1/6 = ?", a: "3/4" },
+      { q: "The Bills gained 3/4 of a yard on 1st down and 1/2 yard on 2nd down. Total yards?", a: "5/4" },
+      { q: "7/12 − 1/4 = ?", a: "1/3" },
+      { q: "2/3 + 5/9 = ? (simplify)", a: "11/9" }
+    ]
+  },
+  {
+    title: "Fractions: Multiply, Divide & Simplify",
+    tip: "Coach says: Multiplying fractions is straight across — tops times tops, bottoms times bottoms. Dividing? Flip the second fraction and multiply. That's the play!",
+    problems: [
+      { q: "2/3 × 3/4 = ? (simplify)", a: "1/2" },
+      { q: "5/6 × 2/5 = ?", a: "1/3" },
+      { q: "3/4 ÷ 1/2 = ?", a: "3/2" },
+      { q: "2/3 ÷ 4/9 = ?", a: "3/2" },
+      { q: "7/8 × 4/7 = ? (simplify)", a: "1/2" },
+      { q: "A player runs 3/4 of a 12-mile route. How many miles?", a: "9" },
+      { q: "Simplify: 18/24", a: "3/4" },
+      { q: "Simplify: 30/45", a: "2/3" },
+      { q: "4/5 × 5/8 = ?", a: "1/2" },
+      { q: "5/6 ÷ 5/12 = ?", a: "2" },
+      { q: "You have 3/4 pound of chicken. A serving is 1/8 pound. How many servings?", a: "6" },
+      { q: "3/7 × 14/9 = ? (simplify)", a: "2/3" },
+      { q: "9/10 ÷ 3/5 = ?", a: "3/2" },
+      { q: "Simplify: 36/48", a: "3/4" },
+      { q: "2/5 × 5/6 ÷ 1/3 = ?", a: "1" }
+    ]
+  },
+  {
+    title: "Decimals",
+    tip: "Coach says: Decimals are just fractions in disguise. Line up the decimal points when adding — just like linemen lining up on the field!",
+    problems: [
+      { q: "3.7 + 2.45 = ?", a: "6.15" },
+      { q: "10.0 − 4.37 = ?", a: "5.63" },
+      { q: "1.2 × 0.5 = ?", a: "0.6" },
+      { q: "7.2 ÷ 0.9 = ?", a: "8" },
+      { q: "0.25 × 40 = ?", a: "10" },
+      { q: "A jersey costs $48.75, tax is $3.90. Total?", a: "52.65" },
+      { q: "Josh's 40-yard dash: 4.22 seconds. Tyree's: 4.35. Difference?", a: "0.13" },
+      { q: "1.5 × 1.5 = ?", a: "2.25" },
+      { q: "A hotdog costs $3.50. You buy 4. Total?", a: "14" },
+      { q: "15.6 ÷ 1.2 = ?", a: "13" },
+      { q: "Round 7.648 to the nearest tenth.", a: "7.6" },
+      { q: "0.4 × 0.4 = ?", a: "0.16" },
+      { q: "A player gained 6.5, 4.25, and 3.75 yards in three plays. Total?", a: "14.5" },
+      { q: "Convert 3/4 to a decimal.", a: "0.75" },
+      { q: "1000 × 0.0045 = ?", a: "4.5" }
+    ]
+  },
+  {
+    title: "Percents & Conversions",
+    tip: "Coach says: Percent means 'out of 100.' To find a percent of something, convert to a decimal and multiply. Know your conversion triangle: fraction ↔ decimal ↔ percent!",
+    problems: [
+      { q: "What is 25% of 80?", a: "20" },
+      { q: "What is 30% of 150?", a: "45" },
+      { q: "Convert 3/5 to a percent.", a: "60%" },
+      { q: "Convert 0.375 to a percent.", a: "37.5%" },
+      { q: "Convert 45% to a fraction (simplify).", a: "9/20" },
+      { q: "The Bills completed 18 of 25 passes. Completion rate as a percent?", a: "72%" },
+      { q: "A $60 jersey is 15% off. Sale price?", a: "51" },
+      { q: "What is 12.5% of 200?", a: "25" },
+      { q: "If 40% of 75 fans wore red, how many is that?", a: "30" },
+      { q: "Convert 7/8 to a percent.", a: "87.5%" },
+      { q: "A player improved his speed by 8%. His old time was 4.50 sec. New time?", a: "4.14" },
+      { q: "Convert 0.06 to a percent.", a: "6%" },
+      { q: "150 is what percent of 200?", a: "75%" },
+      { q: "What percent of 90 is 27?", a: "30%" },
+      { q: "Convert 5/8 to a decimal then a percent.", a: "62.5%" }
+    ]
+  },
+  {
+    title: "Order of Operations (PEMDAS)",
+    tip: "Coach says: PEMDAS is your playbook order — Parentheses, Exponents, Multiply/Divide left to right, Add/Subtract left to right. Skip a step and the play breaks down!",
+    problems: [
+      { q: "3 + 4 × 2 = ?", a: "11" },
+      { q: "(3 + 4) × 2 = ?", a: "14" },
+      { q: "10 − 2 × 3 + 1 = ?", a: "5" },
+      { q: "2² + 3 × 4 = ?", a: "16" },
+      { q: "(8 − 3)² ÷ 5 = ?", a: "5" },
+      { q: "6 + 12 ÷ 4 − 2 = ?", a: "7" },
+      { q: "3 × (4 + 2)² ÷ 9 = ?", a: "12" },
+      { q: "5² − (3 + 2) × 4 = ?", a: "5" },
+      { q: "(7 − 2) × 3 + 4² = ?", a: "31" },
+      { q: "18 ÷ (2 + 1) × 3 − 5 = ?", a: "13" },
+      { q: "4 × 3² − 2(5 + 1) = ?", a: "24" },
+      { q: "Bills scored: 3 FGs (3 pts each) + 2 TDs with 2-pt conversions (8 pts each). Total points?", a: "25" },
+      { q: "(9 + 3) ÷ 4 × 2 − 1 = ?", a: "5" },
+      { q: "2 + 3 × (4² − 6) ÷ 5 = ?", a: "4" },
+      { q: "5 × [3 + (8 − 5)²] = ?", a: "60" }
+    ]
+  },
+  {
+    title: "Negative Numbers & Integers",
+    tip: "Coach says: Negative yards happen — it's part of the game. Same with negative numbers. Adding a negative is like a loss of yards. Subtracting a negative flips to a gain!",
+    problems: [
+      { q: "-3 + (-5) = ?", a: "-8" },
+      { q: "7 + (-10) = ?", a: "-3" },
+      { q: "-6 − (-4) = ?", a: "-2" },
+      { q: "(-4) × 3 = ?", a: "-12" },
+      { q: "(-8) × (-3) = ?", a: "24" },
+      { q: "-24 ÷ 6 = ?", a: "-4" },
+      { q: "(-5) × (-6) ÷ (-3) = ?", a: "-10" },
+      { q: "Temp at kickoff: -4°F. It dropped 7 more degrees. Final temp?", a: "-11" },
+      { q: "Bills lost 5 yards on 1st down, lost 3 more on 2nd. Total loss?", a: "-8" },
+      { q: "-15 + 22 − 8 = ?", a: "-1" },
+      { q: "Order from least to greatest: -3, 5, -7, 0, 2", a: "-7, -3, 0, 2, 5" },
+      { q: "|−13| = ?", a: "13" },
+      { q: "|5 − 12| = ?", a: "7" },
+      { q: "(-3)² = ?", a: "9" },
+      { q: "−2³ = ?", a: "-8" }
+    ]
+  },
+  {
+    title: "Factors, Multiples & Primes",
+    tip: "Coach says: GCF is your smallest common blocking unit. LCM is the yardage where two different play patterns finally sync up. Know your primes — they're the building blocks of all numbers!",
+    problems: [
+      { q: "List all factors of 36.", a: "1, 2, 3, 4, 6, 9, 12, 18, 36" },
+      { q: "GCF of 24 and 36 = ?", a: "12" },
+      { q: "LCM of 4 and 6 = ?", a: "12" },
+      { q: "LCM of 8 and 12 = ?", a: "24" },
+      { q: "GCF of 45 and 60 = ?", a: "15" },
+      { q: "Is 97 prime? (yes/no)", a: "yes" },
+      { q: "Is 91 prime? (yes/no)", a: "no" },
+      { q: "Prime factorization of 60 (as a product)", a: "2 × 2 × 3 × 5" },
+      { q: "What is the smallest number divisible by both 6 and 9?", a: "18" },
+      { q: "GCF of 56 and 84 = ?", a: "28" },
+      { q: "List the first 5 multiples of 7.", a: "7, 14, 21, 28, 35" },
+      { q: "Two players complete laps every 4 and 6 minutes. When do they finish together?", a: "12" },
+      { q: "Is 1 prime? (yes/no)", a: "no" },
+      { q: "LCM of 5, 6, and 10 = ?", a: "30" },
+      { q: "GCF of 72 and 48 = ?", a: "24" }
+    ]
+  },
+  {
+    title: "Ratios & Proportions",
+    tip: "Coach says: A ratio compares two quantities — like yards gained vs plays run. A proportion says two ratios are equal. Cross-multiply to solve for the unknown!",
+    problems: [
+      { q: "Simplify the ratio 18:24", a: "3:4" },
+      { q: "If 3 hotdogs cost $7.50, how much do 5 cost?", a: "12.50" },
+      { q: "A player gains 45 yards in 9 plays. Unit rate (yards per play)?", a: "5" },
+      { q: "Solve: 4/6 = x/15", a: "10" },
+      { q: "Solve: 3/x = 9/24", a: "8" },
+      { q: "A map uses scale 1 inch = 50 miles. Distance on map is 3.5 inches. Real distance?", a: "175" },
+      { q: "Bills win ratio is 3:1 (wins:losses). Out of 16 games, how many wins?", a: "12" },
+      { q: "Simplify: 35:49", a: "5:7" },
+      { q: "If 2/3 = x/21, find x.", a: "14" },
+      { q: "12 players share 180 protein bars equally. How many each?", a: "15" },
+      { q: "A car goes 240 miles on 8 gallons. Miles per gallon?", a: "30" },
+      { q: "Solve: 5/8 = 15/x", a: "24" },
+      { q: "A recipe for 4 serves needs 3 cups of flour. How much for 10 servings?", a: "7.5" },
+      { q: "Josh's TD:INT ratio is 4:1. If he threw 5 INTs this season, how many TDs?", a: "20" },
+      { q: "Solve: x/12 = 7/4", a: "21" }
+    ]
+  },
+  {
+    title: "Intro to Variables (Simple Equations)",
+    tip: "Coach says: Variables are mystery players — your job is to find out who they are. Whatever you do to one side of an equation, do the same to the other. Keep the play balanced!",
+    problems: [
+      { q: "Solve: x + 7 = 15", a: "8" },
+      { q: "Solve: y − 4 = 9", a: "13" },
+      { q: "Solve: 3n = 24", a: "8" },
+      { q: "Solve: x/5 = 6", a: "30" },
+      { q: "Solve: 2x + 3 = 11", a: "4" },
+      { q: "Solve: 4y − 5 = 19", a: "6" },
+      { q: "Solve: x/3 + 2 = 7", a: "15" },
+      { q: "Josh scored T touchdowns at 7 pts each plus 2 field goals (3 pts each). Total = 41. Solve for T.", a: "5" },
+      { q: "Solve: 5(x − 2) = 20", a: "6" },
+      { q: "Solve: 3x + 7 = 2x + 12", a: "5" },
+      { q: "A number multiplied by 4, then add 6, equals 30. What is the number?", a: "6" },
+      { q: "Solve: 2(3y + 1) = 20", a: "3" },
+      { q: "Solve: x/4 − 3 = 2", a: "20" },
+      { q: "If n + n + 12 = 30, find n.", a: "9" },
+      { q: "Solve: 6x − 3 = 3x + 9", a: "4" }
+    ]
+  }
+];
+
+function renderMath() {
+  const day = state.math_day % 10;
+  const data = mathDays[day];
+  document.getElementById('mathDayLabel').textContent = `Day ${day + 1} · Play ${day + 1} of 10`;
+  document.getElementById('mathDayTitle').textContent = data.title;
+  document.getElementById('coachTip').innerHTML = `<strong>🏈 Coach's Tip</strong>${data.tip}`;
+  const container = document.getElementById('mathProblems');
+  container.innerHTML = '';
+  data.problems.forEach((p, i) => {
+    const div = document.createElement('div');
+    div.className = 'math-problem';
+    div.id = `prob-${i}`;
+    div.innerHTML = `
+      <div class="problem-num">Play ${i+1}</div>
+      <div class="problem-q">${p.q}</div>
+      <div class="answer-row">
+        <input class="answer-input" id="ans-${i}" type="text" placeholder="Your answer..." autocomplete="off">
+        <button class="check-btn" onclick="checkOne(${i})">CHECK</button>
+      </div>
+      <div class="feedback" id="fb-${i}"></div>
+    `;
+    container.appendChild(div);
+  });
+}
+
+function normalize(raw, correct) {
+  raw = raw.trim().toLowerCase().replace(/\s+/g, ' ').replace(/%$/, '').trim();
+  correct = correct.toString().toLowerCase().replace(/%$/, '').trim();
+  if (raw === correct) return true;
+  const r = parseFloat(raw), c = parseFloat(correct);
+  if (!isNaN(r) && !isNaN(c) && Math.abs(r - c) < 0.001) return true;
+  if (correct.includes('/') && raw.includes('/')) {
+    const [cn,cd] = correct.split('/').map(Number);
+    const [rn,rd] = raw.split('/').map(Number);
+    if (rn/rd === cn/cd) return true;
+  }
+  const normList = s => s.split(',').map(x => x.trim().replace(/\s/g,'')).join(',');
+  if (normList(raw) === normList(correct)) return true;
+  return false;
+}
+
+function checkOne(i) {
+  const day = state.math_day % 10;
+  const p = mathDays[day].problems[i];
+  const input = document.getElementById(`ans-${i}`);
+  const fb = document.getElementById(`fb-${i}`);
+  const prob = document.getElementById(`prob-${i}`);
+  const correct = normalize(input.value, p.a);
+  input.className = 'answer-input ' + (correct ? 'correct' : 'wrong');
+  prob.className = 'math-problem ' + (correct ? 'correct' : 'wrong');
+  fb.className = 'feedback show ' + (correct ? 'correct' : 'wrong');
+  fb.textContent = correct ? '✅ Correct! Great play!' : '❌ Not quite — check your work and try again!';
+}
+
+function checkAllMath() {
+  const day = state.math_day % 10;
+  const problems = mathDays[day].problems;
+  let allCorrect = true;
+  problems.forEach((p, i) => {
+    const input = document.getElementById(`ans-${i}`);
+    const correct = normalize(input.value, p.a);
+    if (!correct) {
+      allCorrect = false;
+      const fb = document.getElementById(`fb-${i}`);
+      const prob = document.getElementById(`prob-${i}`);
+      input.className = 'answer-input wrong';
+      prob.className = 'math-problem wrong';
+      fb.className = 'feedback show wrong';
+      fb.textContent = '❌ Check this one again!';
+    }
+  });
+  if (allCorrect) fireTD();
+}
+
+function fireTD() {
+  document.getElementById('tdOverlay').classList.add('show');
+  runConfetti();
+  state.math_done = true;
+  state.math_day = state.math_day + 1;
+  saveState();
+  renderChecklist();
+}
+
+function closeTDOverlay() {
+  document.getElementById('tdOverlay').classList.remove('show');
+  switchTab('checklist');
+}
+
+function runConfetti() {
+  const canvas = document.getElementById('confettiCanvas');
+  const ctx = canvas.getContext('2d');
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  const pieces = [];
+  const colors = ['#00338D','#C60C30','#FFD700','#FFFFFF'];
+  for (let i = 0; i < 120; i++) {
+    pieces.push({ x: Math.random()*canvas.width, y: -10, w: Math.random()*12+6, h: Math.random()*6+4,
+      color: colors[Math.floor(Math.random()*colors.length)], vx: (Math.random()-0.5)*4, vy: Math.random()*4+2,
+      rot: Math.random()*360, rspeed: (Math.random()-0.5)*5 });
+  }
+  let frame;
+  function draw() {
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    pieces.forEach(p => {
+      ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.rot*Math.PI/180);
+      ctx.fillStyle=p.color; ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h); ctx.restore();
+      p.x+=p.vx; p.y+=p.vy; p.rot+=p.rspeed;
+    });
+    frame = requestAnimationFrame(draw);
+    if (pieces.every(p=>p.y>canvas.height)) { cancelAnimationFrame(frame); ctx.clearRect(0,0,canvas.width,canvas.height); }
+  }
+  draw();
+}
+
+// ===================== INIT =====================
+(async () => {
+  const saved = localStorage.getItem('bills_profile');
+  if (saved) {
+    await selectProfile(saved);
+  } else {
+    document.getElementById('loadingScreen').classList.add('hidden');
+    document.getElementById('profileScreen').classList.remove('hidden');
+  }
+})();
+</script>
+</body>
+</html>

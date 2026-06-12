@@ -1,0 +1,1219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Wicked Daily Magic ✨</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --pink: #FF69B4;
+    --deep-pink: #C2185B;
+    --green: #2E7D32;
+    --bright-green: #4CAF50;
+    --purple: #7B1FA2;
+    --light-purple: #CE93D8;
+    --gold: #FFD700;
+    --cream: #FFF8F0;
+    --dark: #1A0A2E;
+    --mid: #2D1454;
+    --soft: #F8E8FF;
+    --white: #FFFFFF;
+    --gray: #D4B8F0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Quicksand', sans-serif;
+    background: var(--dark);
+    color: var(--white);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+  /* Sparkle background */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: 
+      radial-gradient(circle at 20% 20%, rgba(123,31,162,0.3) 0%, transparent 50%),
+      radial-gradient(circle at 80% 80%, rgba(255,105,180,0.2) 0%, transparent 50%),
+      radial-gradient(circle at 50% 50%, rgba(46,125,50,0.1) 0%, transparent 60%);
+    pointer-events: none;
+    z-index: 0;
+  }
+  /* HEADER */
+  .header {
+    position: relative;
+    z-index: 1;
+    background: linear-gradient(160deg, #3D006B 0%, #1A0A2E 60%, #1B4D1E 100%);
+    padding: 24px 16px 20px;
+    text-align: center;
+    border-bottom: 3px solid var(--pink);
+    overflow: hidden;
+  }
+  .header::after {
+    content: '✨🌸✨';
+    position: absolute;
+    bottom: 6px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 14px;
+    letter-spacing: 4px;
+  }
+  .star-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 58px; height: 58px;
+    background: linear-gradient(135deg, var(--pink), var(--purple));
+    border-radius: 50%;
+    font-size: 28px;
+    margin-bottom: 10px;
+    box-shadow: 0 0 20px rgba(255,105,180,0.6), 0 0 40px rgba(255,105,180,0.2);
+    animation: glowPulse 2s ease-in-out infinite;
+  }
+  @keyframes glowPulse {
+    0%, 100% { box-shadow: 0 0 20px rgba(255,105,180,0.6), 0 0 40px rgba(255,105,180,0.2); }
+    50% { box-shadow: 0 0 30px rgba(255,105,180,0.9), 0 0 60px rgba(255,105,180,0.4); }
+  }
+  .header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    color: var(--white);
+    letter-spacing: 2px;
+  }
+  .header h1 span { color: var(--pink); }
+  .header p {
+    font-size: 12px;
+    color: var(--light-purple);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+  /* MAGIC METER */
+  .magic-meter {
+    position: relative;
+    z-index: 1;
+    background: linear-gradient(135deg, #2D1454 0%, #1E0F3A 100%);
+    margin: 14px;
+    border-radius: 18px;
+    padding: 16px;
+    border: 2px solid rgba(255,105,180,0.25);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.4), 0 0 30px rgba(123,31,162,0.1);
+  }
+  .magic-title {
+    font-family: 'Quicksand', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: var(--light-purple);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .magic-stars {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .star-count {
+    font-family: 'Playfair Display', serif;
+    font-size: 48px;
+    color: var(--gold);
+    line-height: 1;
+    text-shadow: 0 0 20px rgba(255,215,0,0.5);
+  }
+  .star-info { flex: 1; }
+  .star-label { font-size: 13px; color: var(--light-purple); font-weight: 600; }
+  .star-sub { font-size: 12px; color: var(--gray); margin-top: 2px; }
+  .magic-bar {
+    height: 12px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 6px;
+    overflow: visible;
+    position: relative;
+  }
+  .magic-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--purple), var(--pink), var(--gold));
+    border-radius: 6px;
+    transition: width 0.6s ease;
+    position: relative;
+  }
+  .magic-fill::after {
+    content: '✨';
+    position: absolute;
+    right: -10px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 16px;
+  }
+  /* NAV */
+  .nav-tabs {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    margin: 0 14px 14px;
+    background: #1e0c3c;
+    border-radius: 12px;
+    padding: 4px;
+    gap: 4px;
+  }
+  .nav-tab {
+    flex: 1;
+    padding: 10px 4px;
+    border: none;
+    border-radius: 9px;
+    background: transparent;
+    color: var(--gray);
+    font-family: 'Quicksand', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .nav-tab.active {
+    background: linear-gradient(135deg, var(--deep-pink), var(--purple));
+    color: var(--white);
+    box-shadow: 0 2px 10px rgba(194,24,91,0.4);
+  }
+  /* SECTIONS */
+  .section { display: none; padding: 0 14px; position: relative; z-index: 1; }
+  .section.active { display: block; }
+  /* SECTION LABELS */
+  .section-label {
+    font-family: 'Quicksand', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: var(--pink);
+    text-transform: uppercase;
+    margin: 18px 0 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: rgba(255,105,180,0.2);
+  }
+  /* CHECKLIST ITEMS */
+  .checklist-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #1e0c3c;
+    border-radius: 14px;
+    padding: 14px 16px;
+    margin-bottom: 10px;
+    border: 1.5px solid rgba(255,255,255,0.07);
+    cursor: pointer;
+    transition: all 0.25s;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .checklist-item:active { transform: scale(0.97); }
+  .checklist-item.done {
+    background: rgba(123,31,162,0.2);
+    border-color: rgba(255,105,180,0.4);
+  }
+  .checklist-item.math-item {
+    border-color: rgba(255,215,0,0.3);
+    background: rgba(255,215,0,0.06);
+  }
+  .check-circle {
+    width: 30px; height: 30px;
+    border-radius: 50%;
+    border: 2.5px solid rgba(255,255,255,0.2);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    font-size: 14px;
+    transition: all 0.3s;
+    background: transparent;
+  }
+  .done .check-circle {
+    background: linear-gradient(135deg, var(--deep-pink), var(--purple));
+    border-color: var(--pink);
+    box-shadow: 0 0 10px rgba(255,105,180,0.4);
+  }
+  .item-text {
+    font-size: 15px;
+    font-weight: 600;
+    flex: 1;
+    color: var(--white);
+  }
+  .done .item-text { text-decoration: line-through; color: var(--gray); }
+  .item-emoji { font-size: 18px; }
+  .math-arrow { color: var(--gold); font-size: 18px; }
+  /* REWARD */
+  .reward-box {
+    background: linear-gradient(135deg, #2D1454 0%, #1B4D1E 100%);
+    border-radius: 18px;
+    padding: 22px;
+    margin: 20px 0;
+    border: 2px solid rgba(255,215,0,0.15);
+    text-align: center;
+    transition: all 0.3s;
+  }
+  .reward-box.unlocked {
+    border-color: var(--gold);
+    box-shadow: 0 0 30px rgba(255,215,0,0.2);
+  }
+  .reward-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    color: var(--white);
+    margin-bottom: 6px;
+  }
+  .reward-sub { font-size: 13px; color: var(--gray); margin-bottom: 14px; line-height: 1.4; }
+  .lock-icon { font-size: 44px; margin: 8px 0; }
+  .bedtime-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .bedtime-btn {
+    padding: 14px 8px;
+    border: 2px solid var(--gold);
+    border-radius: 12px;
+    background: transparent;
+    color: var(--gold);
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .bedtime-btn:active, .bedtime-btn.selected {
+    background: linear-gradient(135deg, var(--gold), #FFA000);
+    color: var(--dark);
+    border-color: var(--gold);
+  }
+  .bedtime-picked {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    color: var(--gold);
+    margin-top: 14px;
+    text-shadow: 0 0 10px rgba(255,215,0,0.5);
+  }
+  /* EXTRA */
+  .extra-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #180a30;
+    border-radius: 14px;
+    padding: 14px 16px;
+    margin-bottom: 10px;
+    border: 1.5px solid rgba(255,215,0,0.15);
+    cursor: pointer;
+    user-select: none;
+    transition: all 0.25s;
+  }
+  .extra-item.done { background: rgba(255,215,0,0.08); border-color: var(--gold); }
+  .extra-item .check-circle { border-color: rgba(255,215,0,0.3); }
+  .extra-item.done .check-circle {
+    background: linear-gradient(135deg, var(--gold), #FFA000);
+    border-color: var(--gold);
+  }
+  /* MATH SECTION */
+  .math-header {
+    background: linear-gradient(135deg, #3D006B, #1B4D1E);
+    border-radius: 16px;
+    padding: 18px;
+    margin-bottom: 14px;
+    border-bottom: 3px solid var(--pink);
+  }
+  .math-day-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: var(--light-purple);
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .math-day-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    color: var(--white);
+  }
+  .coach-tip {
+    background: #2a0a1e;
+    border-left: 3px solid var(--pink);
+    border-radius: 0 12px 12px 0;
+    padding: 12px 14px;
+    margin-bottom: 14px;
+    font-size: 14px;
+    color: #F0DEFF;
+    line-height: 1.5;
+  }
+  .coach-tip strong {
+    display: block;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--pink);
+    margin-bottom: 4px;
+  }
+  .math-problem {
+    background: #180a30;
+    border-radius: 14px;
+    padding: 14px 16px;
+    margin-bottom: 10px;
+    border: 1.5px solid rgba(255,255,255,0.07);
+  }
+  .math-problem.correct { border-color: var(--bright-green); background: #0d2818; }
+  .math-problem.wrong { border-color: var(--deep-pink); background: #2a0a1a; }
+  .problem-q {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--white);
+    margin-bottom: 10px;
+    line-height: 1.4;
+  }
+  .problem-num {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--gray);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .answer-row {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+  .answer-input {
+    flex: 1;
+    background: #2a1050;
+    border: 1.5px solid rgba(255,255,255,0.15);
+    border-radius: 10px;
+    padding: 10px 14px;
+    color: var(--white);
+    font-family: 'Quicksand', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .answer-input:focus { border-color: var(--pink); }
+  .answer-input.correct { border-color: var(--bright-green); background: #0e2e14; color: #86efac; }
+  .answer-input.wrong { border-color: var(--deep-pink); background: #2e0a22; color: #fda4af; }
+  .check-btn {
+    padding: 10px 14px;
+    background: linear-gradient(135deg, var(--deep-pink), var(--purple));
+    border: none;
+    border-radius: 10px;
+    color: var(--white);
+    font-family: 'Quicksand', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .check-btn:active { opacity: 0.8; }
+  .feedback {
+    font-size: 13px;
+    font-weight: 600;
+    margin-top: 8px;
+    padding: 6px 10px;
+    border-radius: 8px;
+    display: none;
+  }
+  .feedback.show { display: block; }
+  .feedback.correct { background: #0d2818; color: #86efac; }
+  .feedback.wrong { background: #2a0a1a; color: #fda4af; }
+  .submit-all-btn {
+    width: 100%;
+    padding: 18px;
+    background: linear-gradient(135deg, var(--deep-pink), var(--purple));
+    border: none;
+    border-radius: 16px;
+    color: var(--white);
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    margin-top: 16px;
+    transition: all 0.2s;
+    box-shadow: 0 4px 20px rgba(194,24,91,0.4);
+  }
+  .submit-all-btn:active { opacity: 0.85; transform: scale(0.98); }
+  .back-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #2a1050;
+    border: none;
+    border-radius: 10px;
+    color: var(--gray);
+    font-family: 'Quicksand', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    padding: 10px 14px;
+    margin-bottom: 16px;
+  }
+  /* OVERLAY */
+  .magic-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(10,0,20,0.9);
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 998;
+    text-align: center;
+    padding: 20px;
+  }
+  .magic-overlay.show { display: flex; }
+  .magic-big {
+    font-family: 'Playfair Display', serif;
+    font-size: 52px;
+    color: var(--white);
+    animation: popIn 0.6s ease;
+    text-shadow: 0 0 30px rgba(255,105,180,0.8);
+  }
+  .magic-big-sub {
+    font-size: 18px;
+    color: var(--light-purple);
+    margin-top: 10px;
+    line-height: 1.5;
+  }
+  .next-spell-btn {
+    margin-top: 30px;
+    padding: 16px 36px;
+    background: linear-gradient(135deg, var(--deep-pink), var(--purple));
+    border: none;
+    border-radius: 14px;
+    color: var(--white);
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    cursor: pointer;
+    box-shadow: 0 0 20px rgba(255,105,180,0.5);
+  }
+  .confetti-canvas {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 999;
+  }
+  @keyframes popIn {
+    0% { transform: scale(0.3) rotate(-5deg); opacity: 0; }
+    70% { transform: scale(1.1) rotate(2deg); }
+    100% { transform: scale(1) rotate(0); opacity: 1; }
+  }
+  .bottom-space { height: 40px; }
+  /* PROFILE SCREEN */
+  .profile-screen {
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(160deg, #1A0A2E 0%, #3D006B 50%, #1A0A2E 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: 30px 20px;
+  }
+  .profile-screen.hidden { display: none; }
+  .profile-title {
+    font-family: "Playfair Display", serif;
+    font-size: 30px;
+    color: var(--white);
+    text-align: center;
+    margin-bottom: 8px;
+  }
+  .profile-sub {
+    font-size: 13px;
+    color: var(--light-purple);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 40px;
+    text-align: center;
+  }
+  .profile-btn {
+    width: 100%;
+    max-width: 320px;
+    padding: 22px;
+    border-radius: 16px;
+    border: 2px solid var(--pink);
+    background: rgba(255,105,180,0.1);
+    color: var(--white);
+    font-family: "Playfair Display", serif;
+    font-size: 22px;
+    cursor: pointer;
+    margin-bottom: 16px;
+    transition: all 0.2s;
+  }
+  .profile-btn:active { background: var(--deep-pink); transform: scale(0.97); }
+  .loading-screen {
+    position: fixed;
+    inset: 0;
+    background: var(--dark);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 999;
+    font-family: "Playfair Display", serif;
+    font-size: 20px;
+    letter-spacing: 3px;
+    color: var(--light-purple);
+  }
+  .loading-screen.hidden { display: none; }
+  .switch-profile {
+    position: fixed;
+    top: 12px;
+    right: 12px;
+    z-index: 100;
+    background: rgba(255,255,255,0.08);
+    border: none;
+    border-radius: 8px;
+    color: var(--light-purple);
+    font-family: "Quicksand", sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    padding: 6px 10px;
+    cursor: pointer;
+    text-transform: uppercase;
+  }
+</style>
+</head>
+<body>
+
+<!-- LOADING SCREEN -->
+<div class="loading-screen" id="loadingScreen">✨ Loading Magic...</div>
+
+<!-- PROFILE SCREEN -->
+<div class="profile-screen hidden" id="profileScreen">
+  <div class="star-badge">🌸</div>
+  <div class="profile-title">Who's doing magic today?</div>
+  <div class="profile-sub">Pick your profile</div>
+  <button class="profile-btn" onclick="selectProfile('player1')">👧 Player 1</button>
+  <button class="profile-btn" onclick="selectProfile('player2')">👧 Player 2</button>
+</div>
+
+<button class="switch-profile hidden" id="switchBtn" onclick="switchProfile()">⇄ Switch Player</button>
+
+
+<!-- MAGIC OVERLAY -->
+<div class="magic-overlay" id="magicOverlay">
+  <div class="magic-big">✨ Defying Gravity! ✨</div>
+  <div class="magic-big-sub">You got every single one right!<br>🌸 Amazing spellwork! 🌸</div>
+  <button class="next-spell-btn" onclick="closeOverlay()">Next Spell Book ▶</button>
+</div>
+<canvas class="confetti-canvas" id="confettiCanvas"></canvas>
+
+<div class="header">
+  <div class="star-badge">🌸</div>
+  <h1>✨ Wicked <span>Daily Magic</span> ✨</h1>
+  <p>Your Enchanted Daily Routine</p>
+</div>
+
+<div class="magic-meter">
+  <div class="magic-title">💫 Magic Power Meter</div>
+  <div class="magic-stars">
+    <div class="star-count" id="starCount">0</div>
+    <div class="star-info">
+      <div class="star-label">Stars Earned ⭐</div>
+      <div class="star-sub" id="starSub">0 of 7 spells cast</div>
+    </div>
+  </div>
+  <div class="magic-bar"><div class="magic-fill" id="magicFill" style="width:0%"></div></div>
+</div>
+
+<div class="nav-tabs">
+  <button class="nav-tab active" onclick="switchTab('checklist')">🌿 Spells</button>
+  <button class="nav-tab" onclick="switchTab('math')" id="mathTabBtn">✨ Math</button>
+  <button class="nav-tab" onclick="switchTab('extra')">🌸 Bonus</button>
+</div>
+
+<!-- CHECKLIST TAB -->
+<div class="section active" id="tab-checklist">
+  <div class="section-label">Morning Enchantments</div>
+
+  <div class="checklist-item" id="item-trash" onclick="toggleItem('trash')">
+    <div class="check-circle">✓</div>
+    <div class="item-text">Morning trash</div>
+    <div class="item-emoji">🌿</div>
+  </div>
+  <div class="checklist-item" id="item-teeth" onclick="toggleItem('teeth')">
+    <div class="check-circle">✓</div>
+    <div class="item-text">Brush your teeth</div>
+    <div class="item-emoji">🪄</div>
+  </div>
+  <div class="checklist-item" id="item-shower" onclick="toggleItem('shower')">
+    <div class="check-circle">✓</div>
+    <div class="item-text">Shower without reminders</div>
+    <div class="item-emoji">✨</div>
+  </div>
+  <div class="checklist-item" id="item-room" onclick="toggleItem('room')">
+    <div class="check-circle">✓</div>
+    <div class="item-text">Pick up your room</div>
+    <div class="item-emoji">🏠</div>
+  </div>
+
+  <div class="section-label">Spell Training</div>
+
+  <div class="checklist-item" id="item-read" onclick="toggleItem('read')">
+    <div class="check-circle">✓</div>
+    <div class="item-text">Read 15–20 minutes</div>
+    <div class="item-emoji">📖</div>
+  </div>
+  <div class="checklist-item math-item" id="item-math" onclick="openMath()">
+    <div class="check-circle" id="mathCheck">✓</div>
+    <div class="item-text">Math Magic — 10 minutes</div>
+    <div class="math-arrow">→</div>
+  </div>
+
+  <div class="section-label">Kindness Spells</div>
+
+  <div class="checklist-item" id="item-help" onclick="toggleItem('help')">
+    <div class="check-circle">✓</div>
+    <div class="item-text">If asked, help without complaint</div>
+    <div class="item-emoji">💕</div>
+  </div>
+
+  <!-- REWARD -->
+  <div class="reward-box" id="rewardBox">
+    <div class="reward-title">🌙 Choose Your Magic Hour</div>
+    <div class="reward-sub">Cast all your spells first, then pick your bedtime tonight!</div>
+    <div class="lock-icon" id="lockIcon">🔒</div>
+    <div id="bedtimeButtons" style="display:none;">
+      <div class="bedtime-grid">
+        <button class="bedtime-btn" onclick="pickBedtime('8:00')">8:00</button>
+        <button class="bedtime-btn" onclick="pickBedtime('8:30')">8:30</button>
+        <button class="bedtime-btn" onclick="pickBedtime('9:00')">9:00</button>
+        <button class="bedtime-btn" onclick="pickBedtime('9:30')">9:30</button>
+        <button class="bedtime-btn" onclick="pickBedtime('10:00')">10:00</button>
+      </div>
+    </div>
+    <div class="bedtime-picked" id="bedtimePicked"></div>
+  </div>
+  <div class="bottom-space"></div>
+</div>
+
+<!-- MATH TAB -->
+<div class="section" id="tab-math">
+  <button class="back-btn" onclick="switchTab('checklist')">← Back to Spells</button>
+  <div class="math-header">
+    <div class="math-day-label" id="mathDayLabel">Spell 1 · Enchantment Book</div>
+    <div class="math-day-title" id="mathDayTitle">Loading...</div>
+  </div>
+  <div class="coach-tip" id="coachTip"></div>
+  <div id="mathProblems"></div>
+  <button class="submit-all-btn" onclick="checkAllMath()">✨ Check My Magic Work!</button>
+  <div class="bottom-space"></div>
+</div>
+
+<!-- EXTRA TAB -->
+<div class="section" id="tab-extra">
+  <div class="section-label">🌸 Bonus Enchantments</div>
+  <p style="color:var(--gray);font-size:14px;margin-bottom:16px;">Optional — go above and beyond, superstar!</p>
+  <div class="extra-item" id="extra-fitness" onclick="toggleExtra('fitness')">
+    <div class="check-circle">✓</div>
+    <div class="item-text">Fitness activity</div>
+    <div class="item-emoji">💪</div>
+  </div>
+  <div class="extra-item" id="extra-seedo" onclick="toggleExtra('seedo')">
+    <div class="check-circle">✓</div>
+    <div class="item-text">See something, do something</div>
+    <div class="item-emoji">🌟</div>
+  </div>
+  <div class="bottom-space"></div>
+</div>
+
+<script>
+const SUPABASE_URL = 'https://mvcmsyksiglqjfjkvdoq.supabase.co';
+const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im12Y21zeWtzaWdscWpmamt2ZG9xIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODEyODYxMTQsImV4cCI6MjA5Njg2MjExNH0.Z43SqG8BS_F6rSF6GMHMs9rMvE93Rtrvm7thdyz1ZDg';
+const TABLE = 'kid_progress';
+
+async function dbGet(profile) {
+  const res = await fetch(`${SUPABASE_URL}/rest/v1/${TABLE}?profile=eq.${encodeURIComponent(profile)}&select=*`, {
+    headers: { 'apikey': SUPABASE_KEY, 'Authorization': `Bearer ${SUPABASE_KEY}` }
+  });
+  const rows = await res.json();
+  return rows.length ? rows[0] : null;
+}
+
+async function dbUpsert(data) {
+  await fetch(`${SUPABASE_URL}/rest/v1/${TABLE}`, {
+    method: 'POST',
+    headers: {
+      'apikey': SUPABASE_KEY,
+      'Authorization': `Bearer ${SUPABASE_KEY}`,
+      'Content-Type': 'application/json',
+      'Prefer': 'resolution=merge-duplicates'
+    },
+    body: JSON.stringify(data)
+  });
+}
+
+const ITEMS = ['trash','teeth','shower','room','read','math','help'];
+const TOTAL = 7;
+let state = {};
+let currentProfile = null;
+
+function getTodayKey() {
+  const d = new Date();
+  return `${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`;
+}
+
+function freshState(profile, mathDay) {
+  return { profile, date: getTodayKey(), items: {}, math_day: mathDay || 0, math_done: false, bedtime: null, extras: {} };
+}
+
+async function selectProfile(profile) {
+  currentProfile = profile;
+  localStorage.setItem('wicked_profile', profile);
+  document.getElementById('profileScreen').classList.add('hidden');
+  document.getElementById('loadingScreen').classList.remove('hidden');
+
+  let row = await dbGet(profile);
+  const today = getTodayKey();
+
+  if (!row) {
+    state = freshState(profile, 0);
+    await dbUpsert(state);
+  } else if (row.date !== today) {
+    state = freshState(profile, row.math_day || 0);
+    await dbUpsert(state);
+  } else {
+    state = { profile: row.profile, date: row.date, items: row.items || {}, math_day: row.math_day || 0, math_done: row.math_done || false, bedtime: row.bedtime || null, extras: row.extras || {} };
+  }
+
+  document.getElementById('loadingScreen').classList.add('hidden');
+  document.getElementById('switchBtn').classList.remove('hidden');
+  renderChecklist();
+  renderExtras();
+}
+
+async function saveState() {
+  await dbUpsert({ profile: currentProfile, date: state.date, items: state.items, math_day: state.math_day, math_done: state.math_done, bedtime: state.bedtime, extras: state.extras });
+}
+
+function switchProfile() {
+  currentProfile = null;
+  localStorage.removeItem('wicked_profile');
+  document.getElementById('switchBtn').classList.add('hidden');
+  document.getElementById('profileScreen').classList.remove('hidden');
+}
+
+function toggleItem(id) {
+  state.items[id] = !state.items[id];
+  saveState();
+  renderChecklist();
+}
+
+function renderChecklist() {
+  let done = 0;
+  ITEMS.forEach(id => {
+    const el = document.getElementById('item-' + id);
+    if (!el) return;
+    const checked = id === 'math' ? state.math_done : !!state.items[id];
+    if (checked) { el.classList.add('done'); done++; }
+    else { el.classList.remove('done'); }
+  });
+  document.getElementById('starCount').textContent = done;
+  document.getElementById('starSub').textContent = `${done} of ${TOTAL} spells cast`;
+  const pct = Math.round((done/TOTAL)*100);
+  document.getElementById('magicFill').style.width = pct + '%';
+
+  if (done === TOTAL) {
+    document.getElementById('rewardBox').classList.add('unlocked');
+    document.getElementById('lockIcon').style.display = 'none';
+    document.getElementById('bedtimeButtons').style.display = 'block';
+    if (state.bedtime) {
+      document.getElementById('bedtimePicked').textContent = '🌙 Tonight: ' + state.bedtime;
+      document.querySelectorAll('.bedtime-btn').forEach(btn => {
+        btn.classList.toggle('selected', btn.textContent === state.bedtime);
+      });
+    }
+  } else {
+    document.getElementById('lockIcon').style.display = 'block';
+    document.getElementById('bedtimeButtons').style.display = 'none';
+  }
+}
+
+function pickBedtime(time) {
+  state.bedtime = time;
+  saveState();
+  renderChecklist();
+}
+
+function renderExtras() {
+  ['fitness','seedo'].forEach(id => {
+    const el = document.getElementById('extra-' + id);
+    if (el) { if (state.extras[id]) el.classList.add('done'); else el.classList.remove('done'); }
+  });
+}
+
+function toggleExtra(id) {
+  state.extras[id] = !state.extras[id];
+  saveState();
+  renderExtras();
+}
+
+function switchTab(name) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('tab-' + name).classList.add('active');
+  const idx = ['checklist','math','extra'].indexOf(name);
+  document.querySelectorAll('.nav-tab')[idx].classList.add('active');
+  if (name === 'math') renderMath();
+}
+
+function openMath() { switchTab('math'); }
+
+const mathDays = [
+  {
+    title: "Multiplication Facts",
+    tip: "Glinda says: Knowing your times tables is like having a magic wand — everything else gets so much easier! Let's practice those facts!",
+    problems: [
+      { q: "6 × 7 = ?", a: "42" },
+      { q: "8 × 4 = ?", a: "32" },
+      { q: "9 × 3 = ?", a: "27" },
+      { q: "7 × 7 = ?", a: "49" },
+      { q: "8 × 8 = ?", a: "64" },
+      { q: "Ariana has 6 albums with 12 songs each. Total songs?", a: "72" },
+      { q: "A witch's broom travels 9 miles per hour. Distance in 5 hours?", a: "45" },
+      { q: "4 × 12 = ?", a: "48" },
+      { q: "11 × 6 = ?", a: "66" },
+      { q: "Elphaba has 7 spell books with 8 spells each. Total spells?", a: "56" },
+      { q: "3 × 3 × 4 = ?", a: "36" },
+      { q: "A concert has 9 rows with 11 seats each. Total seats?", a: "99" },
+      { q: "5 × 8 = ?", a: "40" },
+      { q: "You practice singing 4 days a week. How many days in 8 weeks?", a: "32" },
+      { q: "7 × 6 = ?", a: "42" }
+    ]
+  },
+  {
+    title: "Division Facts",
+    tip: "Elphaba says: Division is the opposite of multiplication — like unraveling a spell. If you know 6 × 7 = 42, then 42 ÷ 7 = 6!",
+    problems: [
+      { q: "48 ÷ 6 = ?", a: "8" },
+      { q: "63 ÷ 9 = ?", a: "7" },
+      { q: "36 ÷ 4 = ?", a: "9" },
+      { q: "56 ÷ 7 = ?", a: "8" },
+      { q: "72 ÷ 8 = ?", a: "9" },
+      { q: "Glinda has 45 sparkles to share equally among 9 friends. Each gets?", a: "5" },
+      { q: "84 ÷ 7 = ?", a: "12" },
+      { q: "A magical broom covers 60 miles. Split equally among 5 trips — miles per trip?", a: "12" },
+      { q: "132 ÷ 11 = ?", a: "12" },
+      { q: "Ariana baked 96 cookies for 8 friends. Each gets?", a: "12" },
+      { q: "66 ÷ 6 = ?", a: "11" },
+      { q: "144 ÷ 12 = ?", a: "12" },
+      { q: "54 ÷ 9 = ?", a: "6" },
+      { q: "Students split into groups of 4. If there are 28 students, how many groups?", a: "7" },
+      { q: "108 ÷ 9 = ?", a: "12" }
+    ]
+  },
+  {
+    title: "Adding & Subtracting Larger Numbers",
+    tip: "Glinda says: Always line up your place values — ones under ones, tens under tens — just like lining up perfectly in a glittery parade!",
+    problems: [
+      { q: "347 + 286 = ?", a: "633" },
+      { q: "509 + 174 = ?", a: "683" },
+      { q: "752 − 318 = ?", a: "434" },
+      { q: "1,000 − 437 = ?", a: "563" },
+      { q: "2,456 + 1,378 = ?", a: "3,834" },
+      { q: "Ariana's concert sold 4,800 tickets on Day 1 and 3,975 on Day 2. Total?", a: "8,775" },
+      { q: "A magic forest has 1,250 trees. 486 fell over. Trees remaining?", a: "764" },
+      { q: "6,024 − 2,398 = ?", a: "3,626" },
+      { q: "3,715 + 2,849 = ?", a: "6,564" },
+      { q: "Elphaba collected 725 spell ingredients. Used 348. How many left?", a: "377" },
+      { q: "Round 6,847 to the nearest hundred.", a: "6,800" },
+      { q: "Round 3,562 to the nearest thousand.", a: "4,000" },
+      { q: "5,000 − 2,763 = ?", a: "2,237" },
+      { q: "4,129 + 3,508 = ?", a: "7,637" },
+      { q: "Estimate: 782 + 419 ≈ ? (round to nearest hundred first)", a: "1,200" }
+    ]
+  },
+  {
+    title: "Multiplication with Larger Numbers",
+    tip: "The Good Witch says: Multiply in parts! First the ones, then the tens. Add it all up and voilà — magic!",
+    problems: [
+      { q: "23 × 4 = ?", a: "92" },
+      { q: "36 × 5 = ?", a: "180" },
+      { q: "47 × 3 = ?", a: "141" },
+      { q: "62 × 8 = ?", a: "496" },
+      { q: "54 × 6 = ?", a: "324" },
+      { q: "Ariana sold 24 copies of her song every day for 7 days. Total copies?", a: "168" },
+      { q: "13 × 12 = ?", a: "156" },
+      { q: "A spell takes 45 minutes. How long for 6 spells?", a: "270" },
+      { q: "78 × 4 = ?", a: "312" },
+      { q: "A box of wands has 25 wands. If you have 8 boxes, how many total?", a: "200" },
+      { q: "32 × 9 = ?", a: "288" },
+      { q: "15 × 7 = ?", a: "105" },
+      { q: "67 × 5 = ?", a: "335" },
+      { q: "A theater has 34 rows with 12 seats each. Total seats?", a: "408" },
+      { q: "44 × 6 = ?", a: "264" }
+    ]
+  },
+  {
+    title: "Fractions: Understanding & Comparing",
+    tip: "Elphaba says: A fraction shows part of a whole — like how much of the potion is left! The bottom number (denominator) tells the total parts, the top (numerator) tells how many you have.",
+    problems: [
+      { q: "Which is bigger: 3/4 or 2/3? (write the bigger fraction)", a: "3/4" },
+      { q: "Which is bigger: 1/2 or 3/8?", a: "1/2" },
+      { q: "Write an equivalent fraction for 1/2 with a denominator of 8.", a: "4/8" },
+      { q: "Write an equivalent fraction for 2/3 with a denominator of 9.", a: "6/9" },
+      { q: "Simplify: 4/8", a: "1/2" },
+      { q: "Simplify: 6/9", a: "2/3" },
+      { q: "Glinda ate 2/6 of a cake and Elphaba ate 1/3. Who ate more, or is it equal? (write more/less/equal)", a: "equal" },
+      { q: "Order from least to greatest: 3/4, 1/2, 1/4", a: "1/4, 1/2, 3/4" },
+      { q: "What is 3/3 equal to as a whole number?", a: "1" },
+      { q: "A witch used 3/8 of her potion. What fraction is left?", a: "5/8" },
+      { q: "Which is smaller: 5/6 or 7/8?", a: "5/6" },
+      { q: "Write two fractions equivalent to 2/4.", a: "1/2" },
+      { q: "Is 4/6 greater than, less than, or equal to 2/3? (write greater/less/equal)", a: "equal" },
+      { q: "A pizza is cut into 8 slices. You eat 3. What fraction is left?", a: "5/8" },
+      { q: "Simplify: 8/12", a: "2/3" }
+    ]
+  },
+  {
+    title: "Adding & Subtracting Fractions",
+    tip: "Glinda says: You can only add fractions with the same denominator — same-size pieces! If the bottoms are different, find a common size first, then add the tops!",
+    problems: [
+      { q: "1/4 + 2/4 = ?", a: "3/4" },
+      { q: "3/8 + 2/8 = ?", a: "5/8" },
+      { q: "5/6 − 2/6 = ?", a: "3/6" },
+      { q: "7/10 − 3/10 = ?", a: "4/10" },
+      { q: "1/3 + 1/3 = ?", a: "2/3" },
+      { q: "Elphaba used 2/5 of her magic and then 1/5 more. Total used?", a: "3/5" },
+      { q: "3/4 − 1/4 = ?", a: "2/4" },
+      { q: "1/2 + 1/4 = ? (find a common denominator first)", a: "3/4" },
+      { q: "Ariana practiced singing for 2/3 hour and dancing for 1/6 hour. Total time?", a: "5/6" },
+      { q: "5/8 − 1/4 = ?", a: "3/8" },
+      { q: "3/10 + 4/10 = ?", a: "7/10" },
+      { q: "7/8 − 3/8 = ?", a: "4/8" },
+      { q: "A potion is 3/4 full. You pour out 1/4. How much is left?", a: "2/4" },
+      { q: "1/2 + 1/6 = ?", a: "4/6" },
+      { q: "5/6 − 1/2 = ?", a: "2/6" }
+    ]
+  },
+  {
+    title: "Decimals",
+    tip: "Elphaba says: Decimals are fractions in disguise! The first place after the dot is tenths, the second is hundredths. Line up your decimal points like a straight magic path!",
+    problems: [
+      { q: "Write 0.7 as a fraction.", a: "7/10" },
+      { q: "Write 0.35 as a fraction.", a: "35/100" },
+      { q: "Which is greater: 0.6 or 0.54?", a: "0.6" },
+      { q: "2.3 + 1.5 = ?", a: "3.8" },
+      { q: "4.7 − 2.3 = ?", a: "2.4" },
+      { q: "0.8 + 0.6 = ?", a: "1.4" },
+      { q: "Ariana's song is 3.45 minutes long. Another is 2.3 minutes. Total time?", a: "5.75" },
+      { q: "5.0 − 1.7 = ?", a: "3.3" },
+      { q: "Round 3.74 to the nearest tenth.", a: "3.7" },
+      { q: "Round 6.85 to the nearest tenth.", a: "6.9" },
+      { q: "A magic potion costs $4.25. You pay $5.00. Change?", a: "0.75" },
+      { q: "3.14 + 2.06 = ?", a: "5.2" },
+      { q: "Order from least to greatest: 0.9, 0.09, 0.99", a: "0.09, 0.9, 0.99" },
+      { q: "Write 1/4 as a decimal.", a: "0.25" },
+      { q: "7.6 − 3.8 = ?", a: "3.8" }
+    ]
+  },
+  {
+    title: "Geometry: Shapes & Angles",
+    tip: "Glinda says: Geometry is like decorating — everything has a shape! Right angles are exactly 90°, like a perfect corner. Triangles have 3 sides, quadrilaterals have 4!",
+    problems: [
+      { q: "How many sides does a hexagon have?", a: "6" },
+      { q: "A right angle is how many degrees?", a: "90" },
+      { q: "What is the sum of all angles in a triangle?", a: "180" },
+      { q: "A square has all equal sides. If one side = 7 cm, what is the perimeter?", a: "28" },
+      { q: "Area of a rectangle: length = 8, width = 5. Area = ?", a: "40" },
+      { q: "Perimeter of a rectangle: length = 9, width = 4. Perimeter = ?", a: "26" },
+      { q: "How many right angles does a rectangle have?", a: "4" },
+      { q: "A triangle has angles 60° and 80°. Third angle?", a: "40" },
+      { q: "Area of a square with side = 6 cm?", a: "36" },
+      { q: "What shape has 5 sides?", a: "pentagon" },
+      { q: "A room is 12 ft by 10 ft. Area = ?", a: "120" },
+      { q: "Is an angle of 110° acute, right, or obtuse?", a: "obtuse" },
+      { q: "A triangle with all sides equal is called a(n) _____ triangle.", a: "equilateral" },
+      { q: "Perimeter of a square with side 9?", a: "36" },
+      { q: "A rectangle has area 48 sq ft and width 6 ft. Length = ?", a: "8" }
+    ]
+  },
+  {
+    title: "Measurement & Time",
+    tip: "Elphaba says: Measurement is how witches get spells exactly right! Tiny differences matter. Remember: 1 foot = 12 inches, 1 yard = 3 feet, 1 hour = 60 minutes!",
+    problems: [
+      { q: "How many inches in 3 feet?", a: "36" },
+      { q: "How many feet in 2 yards?", a: "6" },
+      { q: "How many minutes in 2.5 hours?", a: "150" },
+      { q: "A spell starts at 2:45 PM and lasts 35 minutes. End time?", a: "3:20" },
+      { q: "Convert 48 inches to feet.", a: "4" },
+      { q: "How many seconds in 3 minutes?", a: "180" },
+      { q: "A ruler is 30 cm. How many mm is that?", a: "300" },
+      { q: "Ariana's concert starts at 7:30 PM and ends at 9:15 PM. How long?", a: "1 hour 45 minutes" },
+      { q: "1 kilogram = how many grams?", a: "1000" },
+      { q: "1 liter = how many milliliters?", a: "1000" },
+      { q: "A recipe needs 2.5 cups. You want to double it. Cups needed?", a: "5" },
+      { q: "How many days in 4 weeks?", a: "28" },
+      { q: "A show runs 90 minutes. Convert to hours and minutes.", a: "1 hour 30 minutes" },
+      { q: "Convert 3.5 meters to centimeters.", a: "350" },
+      { q: "How many hours from 9:00 AM to 3:30 PM?", a: "6.5" }
+    ]
+  },
+  {
+    title: "Word Problems Mix",
+    tip: "Glinda says: Read carefully, find the key numbers, and decide: add, subtract, multiply, or divide? Word problems are just stories with a hidden answer!",
+    problems: [
+      { q: "Ariana has 84 fans in 7 rows. Same number in each row. Fans per row?", a: "12" },
+      { q: "A magic wand costs $24. You have $100. How much change?", a: "76" },
+      { q: "Elphaba collected 15 potion bottles on 3 shelves, same amount per shelf. Bottles per shelf?", a: "5" },
+      { q: "You buy 4 shirts for $18 each. Total cost?", a: "72" },
+      { q: "A bookshelf has 6 shelves with 14 books each. Total books?", a: "84" },
+      { q: "A concert started at 6:00 PM and lasted 2 hours 45 minutes. End time?", a: "8:45" },
+      { q: "Glinda baked 120 cupcakes. She gave away 3/4 of them. How many left?", a: "30" },
+      { q: "A garden is 8 meters long and 5 meters wide. Area?", a: "40" },
+      { q: "You saved $45.50 last month and $32.75 this month. Total saved?", a: "78.25" },
+      { q: "A class has 28 students. Split into groups of 4. Number of groups?", a: "7" },
+      { q: "Ariana practiced 45 minutes each day for 6 days. Total minutes?", a: "270" },
+      { q: "A bag of candy costs $3.49. You buy 3 bags. Total?", a: "10.47" },
+      { q: "A road is 750 meters. You've walked 425 meters. How far left?", a: "325" },
+      { q: "Elphaba made 5 batches of potion, 18 bottles each. Total bottles?", a: "90" },
+      { q: "You earn $8 an hour. How much for 7 hours?", a: "56" }
+    ]
+  }
+];
+
+function renderMath() {
+  const day = state.math_day % 10;
+  const data = mathDays[day];
+  document.getElementById('mathDayLabel').textContent = `Spell ${day+1} · Enchantment ${day+1} of 10`;
+  document.getElementById('mathDayTitle').textContent = data.title;
+  document.getElementById('coachTip').innerHTML = `<strong>✨ Magic Tip</strong>${data.tip}`;
+  const container = document.getElementById('mathProblems');
+  container.innerHTML = '';
+  data.problems.forEach((p, i) => {
+    const div = document.createElement('div');
+    div.className = 'math-problem';
+    div.id = `prob-${i}`;
+    div.innerHTML = `
+      <div class="problem-num">✨ Problem ${i+1}</div>
+      <div class="problem-q">${p.q}</div>
+      <div class="answer-row">
+        <input class="answer-input" id="ans-${i}" type="text" placeholder="Your answer..." autocomplete="off">
+        <button class="check-btn" onclick="checkOne(${i})">CHECK</button>
+      </div>
+      <div class="feedback" id="fb-${i}"></div>
+    `;
+    container.appendChild(div);
+  });
+}
+
+function normalize(raw, correct) {
+  raw = raw.trim().toLowerCase().replace(/\s+/g, ' ').replace(/\$/g,'').replace(/%$/,'').trim();
+  correct = correct.toString().toLowerCase().replace(/\$/g,'').replace(/%$/,'').trim();
+  if (raw === correct) return true;
+  const rawNoComma = raw.replace(/,/g,''), corrNoComma = correct.replace(/,/g,'');
+  if (rawNoComma === corrNoComma) return true;
+  const r = parseFloat(rawNoComma), c = parseFloat(corrNoComma);
+  if (!isNaN(r) && !isNaN(c) && Math.abs(r-c) < 0.01) return true;
+  if (correct.includes('/') && raw.includes('/')) {
+    const [cn,cd] = correct.split('/').map(Number);
+    const [rn,rd] = raw.split('/').map(Number);
+    if (rn/rd === cn/cd) return true;
+  }
+  const normList = s => s.split(',').map(x=>x.trim()).join(',');
+  if (normList(raw) === normList(correct)) return true;
+  const clean = s => s.replace(/[^a-z0-9\s:]/g,'').replace(/\s+/g,' ').trim();
+  if (clean(raw) === clean(correct)) return true;
+  return false;
+}
+
+function checkOne(i) {
+  const day = state.math_day % 10;
+  const p = mathDays[day].problems[i];
+  const input = document.getElementById(`ans-${i}`);
+  const fb = document.getElementById(`fb-${i}`);
+  const prob = document.getElementById(`prob-${i}`);
+  const correct = normalize(input.value, p.a);
+  input.className = 'answer-input ' + (correct ? 'correct' : 'wrong');
+  prob.className = 'math-problem ' + (correct ? 'correct' : 'wrong');
+  fb.className = 'feedback show ' + (correct ? 'correct' : 'wrong');
+  fb.textContent = correct ? '✅ Amazing! You got it!' : '❌ Not quite, superstar — try again!';
+}
+
+function checkAllMath() {
+  const day = state.math_day % 10;
+  const problems = mathDays[day].problems;
+  let allCorrect = true;
+  problems.forEach((p, i) => {
+    const input = document.getElementById(`ans-${i}`);
+    const correct = normalize(input.value, p.a);
+    if (!correct) {
+      allCorrect = false;
+      document.getElementById(`ans-${i}`).className = 'answer-input wrong';
+      document.getElementById(`prob-${i}`).className = 'math-problem wrong';
+      const fb = document.getElementById(`fb-${i}`);
+      fb.className = 'feedback show wrong';
+      fb.textContent = '❌ Check this one again, you can do it!';
+    }
+  });
+  if (allCorrect) fireMagic();
+}
+
+function fireMagic() {
+  document.getElementById('magicOverlay').classList.add('show');
+  runConfetti();
+  state.math_done = true;
+  state.math_day = state.math_day + 1;
+  saveState();
+  renderChecklist();
+}
+
+function closeOverlay() {
+  document.getElementById('magicOverlay').classList.remove('show');
+  switchTab('checklist');
+}
+
+function runConfetti() {
+  const canvas = document.getElementById('confettiCanvas');
+  const ctx = canvas.getContext('2d');
+  canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+  const pieces = [];
+  const colors = ['#FF69B4','#7B1FA2','#FFD700','#4CAF50','#FFFFFF','#CE93D8'];
+  for (let i = 0; i < 130; i++) {
+    pieces.push({ x: Math.random()*canvas.width, y: -10, w: Math.random()*10+5, h: Math.random()*5+3,
+      color: colors[Math.floor(Math.random()*colors.length)], vx: (Math.random()-0.5)*4, vy: Math.random()*4+2,
+      rot: Math.random()*360, rspeed: (Math.random()-0.5)*6, shape: Math.random()>0.5?'star':'rect' });
+  }
+  let frame;
+  function draw() {
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    pieces.forEach(p => {
+      ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.rot*Math.PI/180); ctx.fillStyle=p.color;
+      if (p.shape==='star') { ctx.font=(p.w+10)+'px serif'; ctx.fillText('✨',-p.w/2,p.h/2); }
+      else { ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h); }
+      ctx.restore();
+      p.x+=p.vx; p.y+=p.vy; p.rot+=p.rspeed;
+    });
+    frame = requestAnimationFrame(draw);
+    if (pieces.every(p=>p.y>canvas.height)) { cancelAnimationFrame(frame); ctx.clearRect(0,0,canvas.width,canvas.height); }
+  }
+  draw();
+}
+
+// ===================== INIT =====================
+(async () => {
+  const saved = localStorage.getItem('wicked_profile');
+  if (saved) {
+    await selectProfile(saved);
+  } else {
+    document.getElementById('loadingScreen').classList.add('hidden');
+    document.getElementById('profileScreen').classList.remove('hidden');
+  }
+})();
+</script>
+</body>
+</html>
